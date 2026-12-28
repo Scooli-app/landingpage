@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { errorClass, hintClass, Input, labelClass, textareaClass } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { captureMarketingEvent, getErrorType } from "@/lib/analytics";
-import { EMAIL_REGEX } from "@/lib/contactForm";
+import { containsLink, EMAIL_REGEX } from "@/lib/contactForm";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Loader2 } from "lucide-react";
@@ -79,6 +79,7 @@ function validateRecommendationForm(
 export function InstitutionRecommendationPage() {
   const locale = useLocale();
   const t = useTranslations("recommendInstitution");
+  const tForm = useTranslations("contactForm");
   const tNav = useTranslations("nav");
   const tFooter = useTranslations("footer");
   const formId = useId();
@@ -186,6 +187,16 @@ export function InstitutionRecommendationPage() {
         focusField(firstErrorField);
       }
 
+      return;
+    }
+
+    if (containsLink(name, role, institution, leadershipContact, message)) {
+      captureMarketingEvent("marketing_contact_form_validation_failed", {
+        source: SOURCE,
+        invalid_fields: ["link"],
+      });
+      setErrors({});
+      setSubmitMessage({ tone: "error", text: tForm("linksNotAllowed") });
       return;
     }
 

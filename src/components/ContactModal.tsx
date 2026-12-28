@@ -15,7 +15,7 @@ import {
   captureMarketingEvent,
   getErrorType,
 } from "@/lib/analytics";
-import { getFirstContactErrorField, type ContactErrors, type ContactField, validateContactForm } from "@/lib/contactForm";
+import { containsLink, getFirstContactErrorField, type ContactErrors, type ContactField, validateContactForm } from "@/lib/contactForm";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { Loader2 } from "lucide-react";
@@ -145,6 +145,16 @@ export function ContactModal({
         focusField(firstErrorField);
       }
 
+      return;
+    }
+
+    if (containsLink(name, organization, message)) {
+      captureMarketingEvent("marketing_contact_form_validation_failed", {
+        source,
+        invalid_fields: ["link"],
+      });
+      setErrors({});
+      setSubmitMessage({ tone: "error", text: tForm("linksNotAllowed") });
       return;
     }
 

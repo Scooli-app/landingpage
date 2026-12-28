@@ -867,7 +867,8 @@
     "nameRequired": "Informe seu nome para sabermos como responder.",
     "emailRequired": "Informe um e-mail para podermos entrar em contato.",
     "emailInvalid": "Digite um endereço de e-mail válido.",
-    "messageRequired": "Escreva uma mensagem contando do que você precisa."
+    "messageRequired": "Escreva uma mensagem contando do que você precisa.",
+    "linksNotAllowed": "Não é possível enviar links neste formulário. Remova o link e tente novamente."
   },
   "contactModal": {
     "defaultTitle": "Fale com a gente",
