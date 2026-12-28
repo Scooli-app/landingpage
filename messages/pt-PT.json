@@ -890,7 +890,8 @@
     "nameRequired": "Indique o seu nome para sabermos como responder.",
     "emailRequired": "Indique um email para podermos entrar em contacto.",
     "emailInvalid": "Introduza um endereço de email válido.",
-    "messageRequired": "Escreva uma mensagem com o que precisa."
+    "messageRequired": "Escreva uma mensagem com o que precisa.",
+    "linksNotAllowed": "Não é possível enviar links neste formulário. Retire o link e tente novamente."
   },
   "contactModal": {
     "defaultTitle": "Fale connosco",

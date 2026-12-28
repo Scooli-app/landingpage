@@ -5,6 +5,7 @@ import { errorClass, hintClass, Input, labelClass, textareaClass } from "@/compo
 import { Label } from "@/components/ui/label";
 import type { Locale } from "@/i18n/routing";
 import { captureMarketingEvent } from "@/lib/analytics";
+import { containsLink } from "@/lib/contactForm";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -22,6 +23,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
  */
 export function PitchDeckForm() {
   const t = useTranslations("investors.deckForm");
+  const tForm = useTranslations("contactForm");
   const locale = useLocale() as Locale;
   const formId = useId();
   const [fields, setFields] = useState({ name: "", email: "", company: "", note: "", website: "" });
@@ -52,6 +54,11 @@ export function PitchDeckForm() {
     if (fields.website) {
       setSent(true);
       setStatus({ tone: "success", text: t("success") });
+      return;
+    }
+
+    if (containsLink(fields.name, fields.company, fields.note)) {
+      setStatus({ tone: "error", text: tForm("linksNotAllowed") });
       return;
     }
 

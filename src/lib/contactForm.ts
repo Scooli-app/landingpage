@@ -4,6 +4,16 @@ export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Keep in sync with LinkDetector in the chalkboard repo, which enforces the same rule on /contact.
+// Bare domains only count when followed by a path, so emails and "ajuda.Obrigado" stay valid.
+const LINK_REGEX =
+  /https?:\/\/|\bwww\.|(?<![@\w.-])(?:[a-z0-9-]+\.)+(?:com|net|org|info|biz|app|io|co|me|ly|gl|gle|google|ru|cn|xyz|top|site|online|shop|store|click|link|live|club|pro|vip|dev|pt|br|eu|uk|de|es|fr)\/\S/i;
+
+/** True when any of the given form values contains a link (the contact forms reject them as spam). */
+export function containsLink(...values: string[]): boolean {
+  return values.some((value) => LINK_REGEX.test(value));
+}
+
 export type ContactFormErrorMessages = {
   nameRequired: string;
   emailRequired: string;

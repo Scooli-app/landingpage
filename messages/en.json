@@ -869,7 +869,8 @@
     "nameRequired": "Enter your name so we know how to reply.",
     "emailRequired": "Enter an email so we can get in touch.",
     "emailInvalid": "Enter a valid email address.",
-    "messageRequired": "Write a message describing what you need."
+    "messageRequired": "Write a message describing what you need.",
+    "linksNotAllowed": "Links aren't allowed in this form. Remove the link and try again."
   },
   "contactModal": {
     "defaultTitle": "Talk to us",
